@@ -1,0 +1,229 @@
+main {
+  padding-top: calc(var(--header-height) + var(--space-xs));
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+/* Sections */
+.tp-section {
+  width: 100%;
+  padding-block: var(--space-lg);
+}
+
+@media (max-width: 640px) {
+  .tp-section {
+    padding-inline: var(--space-md);
+  }
+}
+
+.tp-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ======================================
+   DASHBOARD CONTAINER
+====================================== */
+
+.tp-dashboard-container {
+  width: 100%;
+  /* max-width: var(--container-max); */
+  margin: 0 auto;
+
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .tp-dashboard-container {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .tp-dashboard-container {
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+}
+/* Grid */
+.tp-grid {
+  display: grid;
+  /* gap: var(--space-sm); */
+  gap: var(--space-lg);
+}
+
+.tp-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.tp-grid-5 {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.tp-grid-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* Section spacing variants */
+.tp-section--hero {
+  /* padding-block: var(--space-xl); 32px */
+}
+.tp-section--tight {
+  padding-block: var(--space-md); /* 16px */
+}
+
+.tp-section--spacious {
+  padding-block: var(--space-xl);
+}
+.tp-section--cta {
+  padding-block: var(--space-xl);
+  text-align: center;
+}
+/* Auth page spacing */
+.tp-section--auth {
+  padding-block: calc(var(--space-xl) * 1.4);
+}
+
+.tp-footer {
+  padding-block: var(--space-lg);
+  min-height: unset;
+}
+/* ================================
+   PRIVATE LAYOUT FIXED STRUCTURE
+================================ */
+
+.tp-private-layout-wrapper {
+  display: flex;
+  height: 100vh;
+  overflow: hidden; /* prevent body scroll */
+}
+
+
+
+
+.tp-dashboard-main main {
+  padding-top: 0;
+}
+
+
+
+/* MAIN PANEL */
+.tp-dashboard-main {
+  min-width: 0;
+  position: relative;
+  flex: 1;
+  height: 100vh;
+  margin-left: 240px; /* sidebar width */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: margin-left var(--transition-base);
+}
+/* Collapse adjustment */
+.tp-sidebar.collapsed ~ .tp-dashboard-main {
+  margin-left: 80px;
+}
+
+/* Mobile */
+@media (max-width: 1024px) {
+  .tp-dashboard-main {
+    margin-left: 0;
+  }
+}
+/* ================================
+   ONLY THIS SCROLLS
+================================ */
+
+.tp-dashboard-scroll {
+  min-width: 0;
+  flex: 1;
+  overflow-y: auto;
+
+  /* padding-top: var(--space-lg); */
+  padding-bottom: 90px;
+
+  padding-left: 0;
+  padding-right: 0;
+  overflow-x: hidden;
+}
+/* ======================================================================
+        SKELETON ANIMATION CSS (GLOBAL)
+====================================================================== */
+
+/* ANIMATION COLOR */
+:root {
+  --sk-base:
+    radial-gradient(
+      120% 140% at 0% 0%,
+      rgba(59, 92, 255, 0.1),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #ffffff, #f9fbff);
+
+  /* Soft blue shine instead of white */
+  --sk-highlight: rgba(59, 92, 255, 0.1);
+}
+
+[data-theme="dark"] {
+  --sk-base:
+    radial-gradient(
+      120% 140% at 0% 0%,
+      rgba(91, 130, 255, 0.28),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #0d1326, #070a14);
+
+  /* Light bluish glow instead of white */
+  --sk-highlight: rgba(91, 130, 255, 0.18);
+}
+
+/* Base Skeleton */
+.skeleton {
+  opacity: 0.5;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Shimmer Layer */
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(255, 255, 255, 0.04) 40%,
+    var(--sk-highlight) 50%,
+    rgba(255, 255, 255, 0.04) 60%,
+    transparent 70%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Animation */
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton::after {
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    var(--sk-highlight) 45%,
+    var(--sk-highlight) 55%,
+    transparent 70%
+  );
+}
+

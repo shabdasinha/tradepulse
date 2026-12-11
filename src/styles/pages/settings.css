@@ -1,0 +1,189 @@
+/* ===============================
+   SETTINGS - GENERAL
+================================ */
+
+/* Form layout */
+.settings-form {
+  display: grid;
+  max-width: 100%;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Save button spacing */
+.settings-actions {
+  margin-top: var(--space-md);
+}
+
+/* Disable button state */
+.tp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Container for lists (profile / data sources / prefs) */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Preference rows (Email alerts, etc.) */
+.settings-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: var(--space-md) 0;
+
+  border-bottom: 1px solid var(--border-soft);
+
+  gap: var(--space-md);
+
+  line-height: var(--lh-compact);
+
+  letter-spacing: var(--tracking-normal);
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+}
+
+/* Preference alignment tweak */
+.settings-pref {
+  align-items: flex-start;
+}
+
+/* ===============================
+   DATA SOURCES CARD FIX
+================================ */
+
+.tp-data-source-table-body{
+  max-height: 300px;
+}
+/* Card container */
+.tp-data-sources-card {
+  /* max-height: 400px; */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* IMPORTANT: prevent clipping issues */
+.tp-data-sources-card .settings-list {
+  flex: 1;
+  overflow: visible;
+}
+
+/* ===============================
+   DATA SOURCE TABLE (SCOPED)
+================================ */
+.tp-table-data-source-admin {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  min-width: 400px;
+}
+.tp-data-source-table-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  min-width: 400px;
+}
+
+.tp-data-source-table-wrapper {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* HEADER CONTAINER */
+.tp-data-source-table-wrapper .tp-table-head-scroll {
+  border-bottom: 1px solid var(--border-soft);
+  z-index: 2;
+}
+
+/* BODY SCROLL (FIXED HEIGHT) */
+.tp-data-source-table-wrapper .tp-table-body-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+
+
+/* HEADER STYLE */
+.tp-data-source-table-wrapper .tp-table-head {
+  padding: 12px 16px;
+
+  font-size: var(--fs-intel-label);
+
+  font-family: var(--font-heading);
+
+  font-weight: var(--fw-label);
+
+  letter-spacing: var(--tracking-intel);
+
+  text-transform: var(--text-transform-intel);
+
+  line-height: var(--lh-tight);
+
+  color: var(--text-secondary);
+}
+
+/* ROW STYLE */
+.tp-data-source-table-wrapper .tp-table-row {
+  padding: 12px 16px;
+
+  font-size: var(--fs-body);
+
+  line-height: var(--lh-compact);
+
+  letter-spacing: var(--tracking-normal);
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tp-data-source-table-wrapper .tp-table-row:last-child {
+  border-bottom: none;
+}
+
+/* HOVER */
+.tp-data-source-table-wrapper .tp-table-row:hover {
+  background: var(--bg-card-hover);
+}
+
+/* ===============================
+   HORIZONTAL SCROLL (DATA SOURCE)
+================================ */
+
+
+
+/* Status pill center fix */
+.tp-data-source-pill {
+  width: max-content !important;
+
+  margin: 0 auto;
+
+  font-family: var(--font-heading);
+
+  font-weight: var(--fw-label);
+
+  letter-spacing: var(--tracking-wide);
+
+  text-transform: var(--text-transform-intel);
+
+  line-height: var(--lh-tight);
+}
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 640px) {
+  .settings-form {
+    grid-template-columns: 1fr;
+  }
+
+  .tp-table-data-source-admin,
+  .tp-data-source-table-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    
+  }
+}

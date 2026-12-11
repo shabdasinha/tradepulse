@@ -1,0 +1,255 @@
+/* ===============================
+   SCHEDULER UI
+================================ */
+.tp-table-scheduler {
+  display: grid;
+  grid-template-columns:
+    1.5fr /* Job Name */
+    1.5fr /* Cron */
+    1fr /* Status */
+    1fr /* Timezone */
+    1.5fr; /* Actions */
+
+  gap: var(--space-md);
+  align-items: center;
+  min-width: 950px;
+}
+.tp-scheduler-table {
+  overflow-x: auto;
+}
+
+/* TEXT */
+.tp-text-strong {
+  font-family: var(--font-heading);
+
+  font-weight: var(--fw-bold);
+
+  letter-spacing: var(--tracking-normal);
+
+  line-height: var(--lh-tight);
+}
+
+.tp-mono {
+  font-family: var(--font-data);
+
+  font-size: var(--fs-caption);
+
+  font-weight: var(--fw-medium);
+
+  letter-spacing: var(--tracking-normal);
+
+  line-height: var(--lh-compact);
+
+  opacity: 0.9;
+}
+
+/* ACTIONS */
+.tp-actions {
+  gap: 8px;
+}
+
+/* EMPTY */
+.tp-empty {
+  text-align: center;
+
+  padding: 20px;
+
+  font-size: var(--fs-body);
+
+  line-height: var(--lh-compact);
+
+  letter-spacing: var(--tracking-normal);
+
+  color: var(--text-muted);
+}
+
+/* LOADING */
+.tp-loading-text {
+  padding: 20px;
+
+  text-align: center;
+
+  font-size: var(--fs-body);
+
+  line-height: var(--lh-compact);
+
+  letter-spacing: var(--tracking-normal);
+}
+
+/* Match feedback table wrapper */
+.tp-scheduler-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Make header scroll sync feel same */
+.tp-table-wrapper {
+  overflow-x: auto;
+}
+
+/* Improve spacing like feedback */
+.tp-scheduler-table-ui td,
+.tp-scheduler-table-ui th {
+  padding: 16px;
+}
+
+/* Better row feel */
+.tp-scheduler-table-ui tbody tr {
+  transition: background 0.2s ease;
+}
+
+/* Actions spacing */
+.tp-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Mobile scroll */
+@media (max-width: 900px) {
+  .tp-scheduler-table-ui {
+    min-width: 900px;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .tp-scheduler-table-ui {
+    min-width: 900px;
+  }
+}
+
+/* ===============================
+   MODAL
+================================ */
+
+.tp-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.tp-modal {
+  width: 600px;
+  max-width: 95%;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.2s ease;
+}
+
+.tp-modal-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 16px;
+
+  line-height: var(--lh-tight);
+
+  letter-spacing: var(--tracking-normal);
+}
+
+.tp-modal-close {
+  background: none;
+
+  border: none;
+
+  font-size: var(--fs-lg);
+
+  line-height: var(--lh-tight);
+
+  cursor: pointer;
+}
+
+.tp-modal-body {
+  margin-bottom: 20px;
+}
+
+.tp-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ===============================
+   FORM
+================================ */
+
+/* .tp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+} */
+
+.tp-form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  line-height: var(--lh-compact);
+
+  letter-spacing: var(--tracking-normal);
+}
+
+.tp-textarea {
+  min-height: 50px;
+  max-height: 300px;
+  resize: none;
+}
+/* .tp-form-group input,
+.tp-form-group select,
+.tp-form-group textarea {
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.tp-form-group label {
+  font-size: 13px;
+  color: var(--text-muted);
+} */
+
+/* ===============================
+   CRON UI
+================================ */
+
+.tp-cron-box {
+  display: flex;
+
+  gap: 10px;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  line-height: var(--lh-compact);
+
+  letter-spacing: var(--tracking-normal);
+}
+
+/* .tp-cron-box select,
+.tp-cron-box input {
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  min-width: 120px;
+} */

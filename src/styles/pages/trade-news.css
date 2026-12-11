@@ -1,0 +1,157 @@
+.tp-trade-news-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: var(--space-md);
+}
+/* ===============================
+   NEWS LIST
+================================ */
+.tp-news-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: var(--space-xs) 0;
+}
+
+/* ===============================
+   CARD ROW (MAIN UI)
+================================ */
+.tp-news-row-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+
+  transition: all 0.2s ease;
+}
+
+.tp-news-row-card:hover {
+  background: var(--bg-card-hover);
+}
+.tp-trade-news-countries {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* ===============================
+   LEFT SIDE
+================================ */
+.tp-news-row-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 75%;
+}
+
+/* META */
+.tp-news-row-meta {
+  display: flex;
+
+  gap: var(--space-lg);
+
+  font-size: var(--fs-caption);
+
+  font-family: var(--font-heading);
+
+  font-weight: var(--fw-label);
+
+  letter-spacing: var(--tracking-wide);
+
+  line-height: var(--lh-tight);
+
+  color: var(--text-muted);
+
+  align-items: center;
+}
+.tp-trade-news-date{
+    white-space: nowrap;
+}
+/* ===============================
+   RIGHT SIDE (BADGES)
+================================ */
+.tp-news-row-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: flex-end;
+  min-width: 120px;
+}
+
+.tp-news-row-right .tp-badge {
+  font-size: var(--fs-xs);
+
+  font-family: var(--font-heading);
+
+  font-weight: var(--fw-label);
+
+  letter-spacing: var(--tracking-wide);
+
+  text-transform: var(--text-transform-intel);
+
+  line-height: var(--lh-tight);
+
+  white-space: nowrap;
+}
+/* ===============================
+   BADGE COLORS (OPTIONAL)
+================================ */
+.tp-badge-primary {
+  background: var(--clr-primary-soft);
+  color: var(--clr-primary);
+}
+
+/* FIXED HEIGHT CONTAINER */
+.tp-news-table-container {
+  height: 55vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  scroll-behavior: smooth;
+}
+
+/* optional scrollbar styling */
+.tp-news-table-container::-webkit-scrollbar {
+  width: 6px;
+}
+.tp-badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--clr-warning);
+}
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .tp-news-row-left {
+    max-width: 100%;
+  }
+
+  .tp-news-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tp-news-row-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .tp-trade-news-table-header {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 426px) {
+  .tp-news-row-meta {
+    flex-wrap: wrap;
+  }
+}

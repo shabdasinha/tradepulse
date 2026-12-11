@@ -1,0 +1,89 @@
+/* ===============================
+   WATCHLIST PAGE
+================================ */
+
+.tp-watchlist-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Header */
+.tp-watchlist-header h1 {
+  margin-bottom: var(--space-xs);
+}
+
+/* Section */
+.tp-watchlist-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Section Head */
+.tp-watchlist-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* List Container */
+.tp-watchlist-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Row */
+.tp-watchlist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+
+  padding: var(--space-md);
+  margin-inline: calc(var(--space-md) * -1);
+
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+
+  transition: background var(--transition-fast);
+}
+
+.tp-watchlist-row:last-child {
+  border-bottom: none;
+}
+
+.tp-watchlist-row:hover {
+  background: var(--bg-card-hover);
+}
+
+/* Actions */
+.tp-watchlist-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.tp-watchlist-actions svg {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.tp-watchlist-actions svg:hover {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .tp-watchlist-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .tp-watchlist-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

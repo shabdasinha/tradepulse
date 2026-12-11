@@ -1,0 +1,63 @@
+/* TRADE TABLE ROW */
+.tp-trade-row {
+  display: grid;
+  /* grid-template-columns:
+    1.5fr 
+    1fr 
+    1fr 
+    1fr 
+    1.5fr 
+    1fr 
+    1fr 
+    1.2fr; */
+  grid-template-columns: 2.5fr /* HS Code */ 1.5fr /* Flow */ 1.5fr /* Flow */ 1fr /* Flow */ 1.5fr /* Value */ 1fr /* Qty */ 1fr /* Weight */ 1.2fr;
+
+  gap: var(--space-md);
+  align-items: center;
+
+  min-width: 1200px;
+}
+
+/* WRAPPER */
+.tp-table-wrapper-trade {
+  width: 100%;
+  overflow: hidden;
+}
+#my-tooltip {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  z-index: 5;
+  left: 20px;
+  border-radius: 15px;
+}
+.tp-custom-tooltip {
+  max-width: min(500px, 90vw);
+
+  margin-left: 15px;
+
+  white-space: normal;
+
+  word-break: break-word;
+
+  overflow-wrap: anywhere;
+
+  padding: 8px 10px;
+
+  font-size: var(--fs-caption);
+
+  line-height: var(--lh-compact);
+
+  letter-spacing: var(--tracking-normal);
+}
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .tp-trade-row {
+    /* min-width: 800px; */
+  }
+}
+
+@media (max-width: 480px) {
+  .tp-trade-row {
+    /* min-width: 700px; */
+  }
+}
